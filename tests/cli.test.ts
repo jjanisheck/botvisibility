@@ -46,6 +46,35 @@ describe('parseArgs', () => {
     expect(r.repoPath).toBeNull();
   });
 
+  it.each(['--json', '--help', '-h', '--unknown-flag', '-x'])(
+    'does not consume %s as a repository path',
+    (flag) => {
+      for (const argv of [
+        ['example.com', '--repo', flag],
+        ['--repo', flag, 'example.com'],
+      ]) {
+        expect(parseArgs(argv)).toEqual({
+          repoPath: null,
+          url: 'example.com',
+          jsonOutput: flag === '--json',
+          helpFlag: flag === '--help' || flag === '-h',
+        });
+      }
+    },
+  );
+
+  it.each(['./my-app', '../backend', '/tmp/my app', 'example.com', './-repo'])(
+    'preserves valid repository path %s with URL and flags',
+    (repoPath) => {
+      expect(parseArgs(['--help', '--repo', repoPath, 'https://example.com', '--json'])).toEqual({
+        repoPath,
+        url: 'https://example.com',
+        jsonOutput: true,
+        helpFlag: true,
+      });
+    },
+  );
+
   it('combines --json + --repo + url', () => {
     const r = parseArgs(['clone.fyi', '--repo', '../svc', '--json']);
     expect(r.url).toBe('clone.fyi');

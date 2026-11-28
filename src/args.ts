@@ -10,7 +10,8 @@ export function parseArgs(argv: string[]): ParsedArgs {
   const helpFlag = argv.includes('--help') || argv.includes('-h');
 
   const repoIndex = argv.indexOf('--repo');
-  const repoPath = repoIndex !== -1 ? argv[repoIndex + 1] ?? null : null;
+  const repoValue = repoIndex !== -1 ? argv[repoIndex + 1] : undefined;
+  const repoPath = repoValue !== undefined && !repoValue.startsWith('-') ? repoValue : null;
 
   const urlArgs = argv.filter((arg, i) =>
     !arg.startsWith('--') &&

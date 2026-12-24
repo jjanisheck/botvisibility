@@ -1,7 +1,16 @@
 # Decision note — BotVisibility's offer for agent builders (2026-10-28)
 
-**Status:** product direction only. No implementation implied. The choice below
+**Status:** superseded 2026-12-24 (see below). Originally: product direction only. No implementation implied. The choice below
 is my recommendation from the brainstorm; it is the user's to overturn.
+
+## Correction (2026-12-24)
+
+This note was based on a website checkout that was 122 commits out of date. It
+says BotVisibility had no offer for agent builders; the **Answer Gateway**
+(cited answers from any page, $0.01 per request or a prepaid key) was already
+live. The offer for agent builders is the Answer Gateway, delivered over MCP
+and HTTP, with the scanner as free marketing for it. The capability probe below
+is an idea for later, not the chosen direction.
 
 ## The problem
 
